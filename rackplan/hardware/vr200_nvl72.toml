@@ -1,0 +1,34 @@
+# NVIDIA Vera Rubin NVL72 (VR200). Briefly branded "NVL144" (counting dies);
+# it is 72 Rubin GPU packages and 36 Vera CPUs per rack.
+# Every figure carries a source and whether the vendor's own pages agree on it.
+
+name = "NVIDIA Vera Rubin NVL72"
+key = "vr200_nvl72"
+gpu_name = "Rubin (VR200)"
+gpus_per_rack = 72
+gpus_per_tray = 4
+as_of = "2026-12-20"
+
+[gpu]
+hbm_gb = 288
+hbm_tb_s = 19.2               # product page; NVIDIA dev blog says 22 TB/s
+scale_up_tb_s = 1.8           # per direction: 3.6 TB/s bidirectional NVLink 6
+scale_out_tb_s = 0.225        # per direction: 0.45 TB/s bidirectional per GPU
+
+[gpu.dense_pflops]            # dense tensor-core peak; models do not use 2:4 sparsity
+fp4 = 35.0                    # "NVFP4 training". The 50 PF "inference" figure is the sparse/adaptive-compression number
+fp8 = 17.5
+bf16 = 4.0
+fp32 = 0.13
+
+[confirmed]
+hbm_gb = true
+hbm_tb_s = false
+scale_up_tb_s = false
+fp4 = true
+fp8 = true
+bf16 = true
+
+[sources]
+product_page = "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
+dev_blog = "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
