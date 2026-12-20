@@ -1,0 +1,32 @@
+# AMD Helios rack with 72 Instinct MI455X GPUs (OCP reference design, launched 2026-07-23).
+# Every figure carries a source and whether AMD's own pages agree on it.
+
+name = "AMD Helios (MI455X)"
+key = "mi455x_helios"
+gpu_name = "Instinct MI455X"
+gpus_per_rack = 72
+gpus_per_tray = 4
+as_of = "2026-12-20"
+
+[gpu]
+hbm_gb = 432
+hbm_tb_s = 23.3               # AMD spec list; an older AMD page says 19.6 TB/s
+scale_up_tb_s = 1.8           # per direction: 3.6 TB/s UALink-over-Ethernet, assumed bidirectional
+scale_out_tb_s = 0.3          # per direction: 43 TB/s per rack, likely bidirectional
+
+[gpu.dense_pflops]
+fp4 = 40.0                    # MXFP4; AMD does not say dense or sparse. Treated as dense.
+fp8 = 20.0
+bf16 = 5.0                    # from an AMD chart, not in the spec list
+fp32 = 0.16                   # not published; placeholder so FP32 lookups do not fail
+
+[confirmed]
+hbm_gb = true
+hbm_tb_s = false
+scale_up_tb_s = false
+fp4 = false
+fp8 = true
+bf16 = false
+
+[sources]
+product_page = "https://www.amd.com/en/products/accelerators/instinct/mi400.html"
